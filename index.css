@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #040812;
+    --bg-gunmetal: #091122;
+    --bg-graphite: #0E1930;
+    --bg-elevated: #13223F;
+    --accent-cyan: #00D2FF;
+    --accent-blue: #2563EB;
+    --accent-gold: #E6C57B;
+    --accent-amber: #F5B041;
+    --accent-chrome: #DCE7F5;
+    --border-hud: rgba(0, 210, 255, 0.34);
+  }
+
+  html {
+    font-family: 'Oxanium', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #040812;
+    color: #E6F1FF;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Michroma', sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  .font-tech {
+    font-family: 'Oxanium', sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'Share Tech Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   SCULPTED LIQUID-TITANIUM CHROME, ANODIZED GOLD & HOLOGRAPHIC PLASMA LETTERING
+   ============================================================================ */
+.lettering-chrome {
+  font-family: 'Michroma', sans-serif;
+  letter-spacing: 0.05em;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #d7f0ff 24%,
+    #587496 49%,
+    #f5fbff 66%,
+    #9db8da 86%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.94))
+    drop-shadow(0 0 14px rgba(0, 210, 255, 0.48));
+}
+
+.lettering-brand-wordmark {
+  font-family: 'Michroma', sans-serif;
+  letter-spacing: 0.11em;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e2f5ff 26%,
+    #4e6a8d 50%,
+    #ffffff 64%,
+    #a8c4e4 88%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.96))
+    drop-shadow(0 0 18px rgba(0, 210, 255, 0.58));
+}
+
+.lettering-gold {
+  font-family: 'Michroma', sans-serif;
+  letter-spacing: 0.05em;
+  background: linear-gradient(
+    180deg,
+    #fffde6 0%,
+    #ffe084 34%,
+    #8c530b 54%,
+    #ffe8a3 76%,
+    #cf8e2c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.95))
+    drop-shadow(0 0 16px rgba(245, 176, 65, 0.52));
+}
+
+.lettering-cyan {
+  font-family: 'Michroma', sans-serif;
+  letter-spacing: 0.05em;
+  color: #d4fbff;
+  text-shadow:
+    0 0 8px rgba(0, 210, 255, 0.95),
+    0 0 22px rgba(0, 174, 255, 0.72),
+    0 0 38px rgba(37, 99, 235, 0.52),
+    0 2px 2px rgba(0, 0, 0, 0.95);
+}
+
+.lettering-hud-title {
+  font-family: 'Oxanium', sans-serif;
+  letter-spacing: 0.16em;
+  background: linear-gradient(180deg, #ffffff 0%, #c8eeff 52%, #59c9ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 9px rgba(0, 210, 255, 0.52));
+}
+
+/* ============================================================================
+   HOLOGRAPHIC SCREEN SCANLINES & DYNAMIC AMBIENT LIGHT PULSE KEYFRAMES
+   ============================================================================ */
+@keyframes holo-scanline-drift {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 48px, 0 0;
+  }
+}
+
+@keyframes holo-scan-beam {
+  0% {
+    transform: translateY(-35%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  82% {
+    opacity: 0.58;
+  }
+  100% {
+    transform: translateY(135%);
+    opacity: 0;
+  }
+}
+
+@keyframes holo-ambient-breathe {
+  0%,
+  100% {
+    opacity: 0.56;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.94;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes hud-ambient-pulse-cyan {
+  0%,
+  100% {
+    border-color: rgba(0, 210, 255, 0.34);
+    box-shadow:
+      inset 0 1px 0 rgba(220, 231, 245, 0.14),
+      inset 0 0 22px rgba(0, 210, 255, 0.055),
+      0 12px 32px -12px rgba(0, 0, 0, 0.88),
+      0 0 16px -8px rgba(0, 210, 255, 0.18);
+  }
+  50% {
+    border-color: rgba(0, 210, 255, 0.56);
+    box-shadow:
+      inset 0 1px 0 rgba(220, 231, 245, 0.24),
+      inset 0 0 30px rgba(0, 210, 255, 0.13),
+      0 14px 36px -10px rgba(0, 0, 0, 0.92),
+      0 0 26px -6px rgba(0, 210, 255, 0.34);
+  }
+}
+
+@keyframes hud-ambient-pulse-gold {
+  0%,
+  100% {
+    border-color: rgba(230, 197, 123, 0.48);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 224, 148, 0.22),
+      inset 0 0 22px rgba(245, 176, 65, 0.06),
+      0 12px 32px -12px rgba(0, 0, 0, 0.88),
+      0 0 18px -8px rgba(230, 197, 123, 0.2);
+  }
+  50% {
+    border-color: rgba(245, 198, 98, 0.76);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 232, 168, 0.36),
+      inset 0 0 32px rgba(245, 176, 65, 0.14),
+      0 14px 36px -10px rgba(0, 0, 0, 0.92),
+      0 0 28px -6px rgba(245, 176, 65, 0.34);
+  }
+}
+
+@keyframes panel-scanline-shimmer {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 32px, 0 0;
+  }
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 210, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 210, 255, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.holo-screen-scanlines {
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(0, 210, 255, 0.04) 0px,
+      rgba(0, 210, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at 50% 48%, transparent 40%, rgba(2, 6, 15, 0.42) 100%);
+  background-size: 100% 48px, 100% 100%;
+  animation: holo-scanline-drift 10s linear infinite;
+  will-change: background-position;
+}
+
+.holo-ambient-stage {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(0, 210, 255, 0.22) 0%, rgba(37, 99, 235, 0.1) 36%, transparent 68%),
+    radial-gradient(circle at 18% 22%, rgba(0, 210, 255, 0.14) 0%, transparent 44%),
+    radial-gradient(circle at 82% 76%, rgba(230, 197, 123, 0.12) 0%, transparent 48%);
+  animation: holo-ambient-breathe 7.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.holo-sweep-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 210, 255, 0.045) 45%,
+    rgba(230, 197, 123, 0.032) 52%,
+    transparent 100%
+  );
+  height: 36%;
+  animation: holo-scan-beam 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Layered metallic gunmetal HUD panels (2D workspaces) */
+.hud-panel {
+  background-color: #060d1c;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(0, 210, 255, 0.026) 0px,
+      rgba(0, 210, 255, 0.026) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, rgba(10, 21, 43, 0.94) 0%, rgba(5, 11, 24, 0.97) 100%);
+  background-size: 100% 32px, 100% 100%;
+  border: 1px solid rgba(0, 210, 255, 0.34);
+  animation:
+    hud-ambient-pulse-cyan 6.5s ease-in-out infinite,
+    panel-scanline-shimmer 12s linear infinite;
+}
+
+.hud-panel-gold {
+  background-color: #081022;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(230, 197, 123, 0.026) 0px,
+      rgba(230, 197, 123, 0.026) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, rgba(14, 24, 46, 0.95) 0%, rgba(6, 12, 26, 0.98) 100%);
+  background-size: 100% 32px, 100% 100%;
+  border: 1px solid rgba(230, 197, 123, 0.52);
+  animation:
+    hud-ambient-pulse-gold 7.5s ease-in-out infinite,
+    panel-scanline-shimmer 14s linear infinite;
+}
+
+/* WebGL-safe HUD surface (no backdrop-filter over active WebGL canvas) */
+.hud-webgl-surface {
+  background-color: #050c1d;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(0, 210, 255, 0.03) 0px,
+      rgba(0, 210, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, rgba(7, 16, 36, 0.9) 0%, rgba(3, 8, 19, 0.95) 100%);
+  background-size: 100% 32px, 100% 100%;
+  border: 1px solid rgba(0, 210, 255, 0.44);
+  animation:
+    hud-ambient-pulse-cyan 6s ease-in-out infinite,
+    panel-scanline-shimmer 10s linear infinite;
+}
+
+.hud-webgl-surface-gold {
+  background-color: #070f21;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(230, 197, 123, 0.028) 0px,
+      rgba(230, 197, 123, 0.028) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, rgba(11, 20, 42, 0.92) 0%, rgba(4, 9, 20, 0.96) 100%);
+  background-size: 100% 32px, 100% 100%;
+  border: 1px solid rgba(230, 197, 123, 0.58);
+  animation:
+    hud-ambient-pulse-gold 7s ease-in-out infinite,
+    panel-scanline-shimmer 12s linear infinite;
+}
+
+.hud-chamfer {
+  clip-path: polygon(
+    12px 0%,
+    calc(100% - 12px) 0%,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0% calc(100% - 12px),
+    0% 12px
+  );
+}
+
+.hud-bevel-trapezoid {
+  clip-path: polygon(
+    18px 0%,
+    calc(100% - 18px) 0%,
+    100% 50%,
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0% 50%
+  );
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040812;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #172744;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00D2FF;
+}
+
+.reduce-motion-mode *,
+.reduce-motion-mode *::before,
+.reduce-motion-mode *::after,
+.reduce-motion-mode .hud-panel,
+.reduce-motion-mode .hud-panel-gold,
+.reduce-motion-mode .hud-webgl-surface,
+.reduce-motion-mode .hud-webgl-surface-gold,
+.reduce-motion-mode .holo-screen-scanlines,
+.reduce-motion-mode .holo-ambient-stage,
+.reduce-motion-mode .holo-sweep-overlay {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "AbsCon 2.0",
+  "description": "Futuristic engineering and construction intelligence platform for project command, smart estimating, mechanical HVAC & structural calculators, procurement, and AI engineering workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
